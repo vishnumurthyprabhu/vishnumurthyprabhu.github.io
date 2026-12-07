@@ -24,8 +24,12 @@ h3+p{margin-top:0}
 .muted{color:#7a8288}
 pre{background:#f6f8fa;border:1px solid #e3e6e8;border-left:3px solid #2f7f93;border-radius:6px;padding:14px 16px;overflow-x:auto;font-size:15px;margin:0}
 .codeblock{position:relative;margin:16px 0}
-.codeblock pre{padding-right:84px}
-.codeblock button{position:absolute;top:8px;right:8px;font:13px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#494e52;background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:4px 12px;cursor:pointer}
+.codeblock pre{padding-right:56px}
+.codeblock button{position:absolute;top:50%;right:8px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:32px;height:32px;color:#57606a;background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:0;cursor:pointer}
+.codeblock button .i-done{display:none}
+.codeblock button.copied{color:#1a7f37;border-color:#1a7f37}
+.codeblock button.copied .i-copy{display:none}
+.codeblock button.copied .i-done{display:block}
 .codeblock button:hover{background:#f2f3f3}
 .codeblock button:focus-visible{outline:2px solid #2f7f93;outline-offset:2px}
 .article{max-width:700px;padding-top:36px;padding-bottom:48px}
