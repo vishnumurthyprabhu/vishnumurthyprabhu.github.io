@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A software factory is the line, not the agent | Vishnumurthy Prabhu</title>
+<meta name="description" content="Coding agents made writing code cheap. Shipping it is still hard. What a software factory is, and how Foundry runs one from plan to production.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="masthead"><div class="inner">
+<a class="site" href="/">Vishnumurthy Prabhu</a>
+<a href="/#projects">Projects</a>
+<a href="/#experience">Experience</a>
+<a href="/#education">Education</a>
+<a href="/articles.html">Articles</a>
+</div></div>
+
+<main class="inner article">
+<h1>A software factory is the line, not the agent</h1>
+<p class="meta">Vishnumurthy Prabhu · 7 December 2026 · <a href="/articles.html">All articles</a></p>
+
+<p>Coding agents have made one part of software cheap: typing the code. Give Claude Code or Codex a clear task and you get a working diff in minutes. What they have not made cheap is everything around that diff: deciding what to build, checking that it is right, merging it without breaking something else, getting it to production, and noticing when it misbehaves there.</p>
+
+<p>Anyone who has run agents for a few weeks knows the result. The backlog of ideas shrinks and the backlog of unreviewed branches grows. The bottleneck did not go away. It moved from writing to verifying.</p>
+
+<p>"Software factory" is the name the industry has settled on for the answer. The term gets used loosely, so here is the definition I work with, and how <a href="https://foundry.agentsurface.io">Foundry</a>, the tool I have been building at Agent Surface, puts it into practice.</p>
+
+<h2>What a software factory is</h2>
+
+<p>A factory is not a faster worker. It is a line: work arrives in defined units, moves through stations in a fixed order, and is inspected at each one before it moves on. The value is in the line, because the line is what makes the output repeatable.</p>
+
+<p>Applied to software, the agent is one station. The factory is the system around it:</p>
+<ul>
+<li>Work enters as a written, agreed unit, not as a chat message.</li>
+<li>Each unit is built in isolation, so two pieces of work cannot corrupt each other.</li>
+<li>Checks run automatically, and a failure goes back to the station that produced it.</li>
+<li>People stand at a small number of explicit gates instead of watching every step.</li>
+<li>The line does not stop at merge. It carries on through deployment and into production.</li>
+</ul>
+
+<p>The last point is the one most setups skip. An agent that opens pull requests is a workshop. It becomes a factory when the same loop also ships the change and watches it.</p>
+
+<h2>The line in Foundry</h2>
+
+<p>Foundry runs one loop with five stations: plan, build, review, deploy and monitor.</p>
+
+<h3>Plan</h3>
+<p>Every change starts as a conversation and ends as documents: requirements, features, design, and a plan of tasks. The AI tool writes each one, you read it, answer its questions and approve it before the next is written. Nothing is built before the plan is approved. This is the cheapest place to catch a mistake, because fixing a paragraph costs less than fixing a branch.</p>
+
+<h3>Build</h3>
+<p>The tasks of an approved plan become issues on a board, with what blocks what. A run then has the coding tool work through them one by one, on a branch and worktree that belong to that change alone. After each task the project's own checks run, and a failure is sent straight back to the tool. A task that keeps failing is set aside, retried, and after three attempts handed to a person. The agent does not get to decide that it is done. The checks do.</p>
+
+<h3>Review</h3>
+<p>When every task is closed, the change waits with a written summary, its commits and its diff. You can question it in a chat that reads the code without changing it. Asking for changes adds tasks to the same branch. Approving merges it. Review is still human work, but it is review of a finished, checked, explained change, not of a stream of half-done edits.</p>
+
+<h3>Deploy</h3>
+<p>Deployment is planned the same way as code: the tool proposes a deployment to AWS, you run a dry run, approve it, and only then is anything created. The gate sits in front of the action that costs money and is hard to undo.</p>
+
+<h3>Monitor</h3>
+<p>Alarms from the live deployment arrive in an inbox as issues, each with its evidence: the alarm history, the metric and the logs around that time. A read-only investigation looks into each one and leaves a proposal. Nothing changes until you accept it, and an accepted fix goes back through the same dry run and deploy gate. That closes the loop: production feeds the plan.</p>
+
+<h2>The choices behind it</h2>
+
+<p><b>Gates are explicit and adjustable.</b> Not every change deserves four documents. A small fix can take a short path with one brief plan and a single review at the end. A risky idea can be explored for feasibility before anyone commits to it. And for work you trust, an auto mode removes the approvals altogether. The point is that you choose where people stand, per change, instead of inheriting one level of autonomy for everything.</p>
+
+<p><b>Checks belong to the project, not to the agent.</b> An agent grading its own work is not a control. The tests, linters and builds that decide pass or fail are configured on the project and run the same way whichever tool wrote the code.</p>
+
+<p><b>The agent is replaceable.</b> Foundry works with Claude Code, Codex or OpenCode, on the plan you already pay for, and a project can use one tool for planning and another for coding. Models change every few months. The line should outlive them.</p>
+
+<p><b>It runs where your code is.</b> You can run the whole thing locally with one command: <code>npx @agentsurface/foundry</code>.</p>
+
+<h2>What a factory does not fix</h2>
+
+<p>A line amplifies what you feed it. Vague requirements produce confident, well-tested, wrong software, faster than before. The planning documents exist to slow you down at exactly that point.</p>
+
+<p>Checks are only as good as your tests. If the suite is thin, the agent will pass it and still ship a bug. Investing in checks is now the highest-leverage engineering work on a team that uses agents.</p>
+
+<p>Review remains the constraint. A factory makes each review smaller and better prepared, but someone still has to understand what is going into the product. Removing that gate is a decision about risk, not a feature to switch on by default.</p>
+
+<h2>Where this is going</h2>
+
+<p>The interesting question is no longer whether an agent can write the code. It is whether your team has a line that can absorb what agents produce: units of work that are specified, isolated, checked, reviewed, shipped and watched. Build that line first. The agents will keep getting better on their own.</p>
+
+<p>If you want to try the loop, Foundry is at <a href="https://foundry.agentsurface.io">foundry.agentsurface.io</a>.</p>
+</main>
+
+<footer><div class="inner">Vishnumurthy Prabhu. Hosted on GitHub Pages.</div></footer>
+</body>
+</html>

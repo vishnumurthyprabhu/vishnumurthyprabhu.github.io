@@ -1,0 +1,33 @@
+body{margin:0;color:#494e52;background:#fff;font:17px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:#2f7f93}
+.inner{max-width:1040px;margin:0 auto;padding:0 20px}
+.masthead{border-bottom:1px solid #f2f3f3}
+.masthead .inner{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;padding-top:22px;padding-bottom:22px}
+.masthead a{color:#7a8288;text-decoration:none}
+.masthead a:hover{text-decoration:underline}
+.masthead .site{font-weight:700;margin-right:32px}
+.page{display:flex;gap:56px;padding-top:36px;padding-bottom:48px}
+.side{flex:0 0 190px;font-size:14px}
+.side img{width:160px;height:160px;object-fit:cover;border:1px solid #f2f3f3;padding:4px;display:block}
+.side h3{font-size:18px;margin:14px 0 6px}
+.side p{margin:0 0 14px;line-height:1.5}
+.side ul{list-style:none;padding:0;margin:0}
+.side li{margin:6px 0}
+.side li a{color:#494e52;text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.content{flex:1;min-width:0}
+h1{font-size:28px;margin:0 0 14px;line-height:1.25}
+h2{font-size:22px;margin:40px 0 10px;padding-bottom:6px;border-bottom:1px solid #f2f3f3}
+h3{margin:18px 0 4px}
+h3+p{margin-top:0}
+.content li{margin:6px 0}
+.muted{color:#7a8288}
+.article{max-width:700px;padding-top:36px;padding-bottom:48px}
+.article h2{border-bottom:0;margin-top:32px}
+.article .meta{color:#7a8288;font-size:14px;margin:0 0 24px}
+.posts{list-style:none;padding:0}
+.posts li{margin:0 0 24px}
+.posts a{font-size:19px;font-weight:600}
+.posts p{margin:4px 0 0}
+footer{background:#f2f3f3;border-top:1px solid #bdc1c4;color:#9ba1a6;font-size:13px;padding:24px 0}
+@media (max-width:700px){.page{flex-direction:column;gap:24px}.side{flex:none}}
