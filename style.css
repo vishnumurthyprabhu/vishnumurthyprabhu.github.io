@@ -39,5 +39,16 @@ pre{background:#f6f8fa;border:1px solid #e3e6e8;border-left:3px solid #2f7f93;bo
 .posts li{margin:0 0 24px}
 .posts a{font-size:19px;font-weight:600}
 .posts p{margin:4px 0 0}
+.note{background:#f6f8fa;border:1px solid #e3e6e8;border-left:3px solid #2f7f93;border-radius:6px;padding:16px 20px;margin:0 0 24px}
+.note p{margin:0}
+.cmd{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;vertical-align:middle;background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:2px 4px 2px 8px}
+.cmd code{font-size:14.5px}
+.copy-inline{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;color:#57606a;background:transparent;border:0;border-radius:4px;padding:0;cursor:pointer}
+.copy-inline:hover{background:#f2f3f3}
+.copy-inline:focus-visible{outline:2px solid #2f7f93;outline-offset:1px}
+.copy-inline .i-done{display:none}
+.copy-inline.copied{color:#1a7f37}
+.copy-inline.copied .i-copy{display:none}
+.copy-inline.copied .i-done{display:block}
 footer{background:#f2f3f3;border-top:1px solid #bdc1c4;color:#9ba1a6;font-size:13px;padding:24px 0}
 @media (max-width:700px){.page{flex-direction:column;gap:24px}.side{flex:none}}
