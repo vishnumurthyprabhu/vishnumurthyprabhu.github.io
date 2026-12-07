@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A software factory is the line, not the agent | Vishnumurthy Prabhu</title>
-<meta name="description" content="Coding agents made writing code cheap. Shipping it is still hard. What a software factory is, and how Foundry runs one from plan to production.">
+<title>From idea to production in one loop: inside Foundry | Vishnumurthy Prabhu</title>
+<meta name="description" content="Coding agents write code in minutes, then the work piles up around them. A tour of Foundry, our software factory: plan, build, review, deploy and monitor in one loop.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,73 +16,93 @@
 <a href="/articles.html">Articles</a>
 </div></div>
 
+
 <main class="inner article">
-<h1>A software factory is the line, not the agent</h1>
+<h1>From idea to production in one loop: inside Foundry</h1>
 <p class="meta">Vishnumurthy Prabhu · 7 December 2026 · <a href="/articles.html">All articles</a></p>
 
-<p>Coding agents have made one part of software cheap: typing the code. Give Claude Code or Codex a clear task and you get a working diff in minutes. What they have not made cheap is everything around that diff: deciding what to build, checking that it is right, merging it without breaking something else, getting it to production, and noticing when it misbehaves there.</p>
+<p>Give a coding agent a clear task and you have a working diff before your coffee is cold. That part is solved. The trouble starts a week later, when you have twelve branches nobody has reviewed, a prototype that has never been deployed, and a codebase that half the team no longer understands.</p>
 
-<p>Anyone who has run agents for a few weeks knows the result. The backlog of ideas shrinks and the backlog of unreviewed branches grows. The bottleneck did not go away. It moved from writing to verifying.</p>
+<p>That gap is why we built <a href="https://foundry.agentsurface.io">Foundry</a> at Agent Surface. This is a tour of what it does.</p>
 
-<p>"Software factory" is the name the industry has settled on for the answer. The term gets used loosely, so here is the definition I work with, and how <a href="https://foundry.agentsurface.io">Foundry</a>, the tool I have been building at Agent Surface, puts it into practice.</p>
+<h2>Why a software factory</h2>
 
-<h2>What a software factory is</h2>
+<p>An agent on its own is a very fast pair of hands. A software factory is the line around those hands: one loop that carries an idea through planning, building, review, deployment and monitoring, with you approving the steps that matter.</p>
 
-<p>A factory is not a faster worker. It is a line: work arrives in defined units, moves through stations in a fixed order, and is inspected at each one before it moves on. The value is in the line, because the line is what makes the output repeatable.</p>
-
-<p>Applied to software, the agent is one station. The factory is the system around it:</p>
+<p>These are the shortcomings we set out to address:</p>
 <ul>
-<li>Work enters as a written, agreed unit, not as a chat message.</li>
-<li>Each unit is built in isolation, so two pieces of work cannot corrupt each other.</li>
-<li>Checks run automatically, and a failure goes back to the station that produced it.</li>
-<li>People stand at a small number of explicit gates instead of watching every step.</li>
-<li>The line does not stop at merge. It carries on through deployment and into production.</li>
+<li><b>Chat is a poor spec.</b> Work that starts as a prompt has no agreed scope, so the agent builds something plausible instead of something wanted.</li>
+<li><b>Code piles up unreviewed.</b> Agents open branches faster than people can read them.</li>
+<li><b>The loop stops at the pull request.</b> Deployment and production are left as someone else's problem.</li>
+<li><b>Nobody can explain the codebase.</b> Generated code outruns the documentation within days.</li>
+<li><b>You are locked to one tool.</b> The best model changes every few months, and your workflow should not change with it.</li>
 </ul>
 
-<p>The last point is the one most setups skip. An agent that opens pull requests is a workshop. It becomes a factory when the same loop also ships the change and watches it.</p>
+<h2>One loop, from idea to production</h2>
 
-<h2>The line in Foundry</h2>
+<p>Everything in Foundry hangs off a single loop: <b>plan, build, review, deploy, monitor</b>. You describe what you want in a chat. Foundry turns it into a short set of documents, then into tasks, then into commits on a branch of their own, then into a running deployment, and then watches that deployment for you. Each stage hands its output to the next, so nothing has to be copied between tools.</p>
 
-<p>Foundry runs one loop with five stations: plan, build, review, deploy and monitor.</p>
+<h2>Point it at any repository and understand it in minutes</h2>
 
-<h3>Plan</h3>
-<p>Every change starts as a conversation and ends as documents: requirements, features, design, and a plan of tasks. The AI tool writes each one, you read it, answer its questions and approve it before the next is written. Nothing is built before the plan is approved. This is the cheapest place to catch a mistake, because fixing a paragraph costs less than fixing a branch.</p>
+<p>This is the feature people try first. Add a repository from GitHub, press <b>Scan this project</b>, and Foundry reads the code and writes three things:</p>
+<ul>
+<li>an <b>Overview</b> of what the project is,</li>
+<li>an <b>Architecture</b> diagram of its parts,</li>
+<li><b>Documentation</b> on how to set it up and use it.</li>
+</ul>
+<p>There is also an <b>Ask</b> button: a chat that answers questions about the project, its code and its open issues. It only reads, so you can aim it at a codebase you do not know yet without worrying about what it might change. It works just as well on a pet project you abandoned a year ago as on the service you inherited last week.</p>
 
-<h3>Build</h3>
-<p>The tasks of an approved plan become issues on a board, with what blocks what. A run then has the coding tool work through them one by one, on a branch and worktree that belong to that change alone. After each task the project's own checks run, and a failure is sent straight back to the tool. A task that keeps failing is set aside, retried, and after three attempts handed to a person. The agent does not get to decide that it is done. The checks do.</p>
+<h2>Documentation that keeps itself current</h2>
 
-<h3>Review</h3>
-<p>When every task is closed, the change waits with a written summary, its commits and its diff. You can question it in a chat that reads the code without changing it. Asking for changes adds tasks to the same branch. Approving merges it. Review is still human work, but it is review of a finished, checked, explained change, not of a stream of half-done edits.</p>
+<p>Those documents are not a one-off. Every time a change is completed, Foundry brings the overview, the architecture and the documentation back in step with the code.</p>
 
-<h3>Deploy</h3>
-<p>Deployment is planned the same way as code: the tool proposes a deployment to AWS, you run a dry run, approve it, and only then is anything created. The gate sits in front of the action that costs money and is hard to undo.</p>
+<p>For the people who never open the code, there is the <b>Playbook</b>: a manual of the product, written for the people who sell and support it. For every feature it says what it is, who can use it, how to reach it, the steps, and what the user should see. Each entry lists the files it was written from, and anything that cannot be traced back to the code is left out.</p>
 
-<h3>Monitor</h3>
-<p>Alarms from the live deployment arrive in an inbox as issues, each with its evidence: the alarm history, the metric and the logs around that time. A read-only investigation looks into each one and leaves a proposal. Nothing changes until you accept it, and an accepted fix goes back through the same dry run and deploy gate. That closes the loop: production feeds the plan.</p>
+<h2>Plan first, in plain documents</h2>
 
-<h2>The choices behind it</h2>
+<p>A change is planned in the <b>Studio</b>, with the document on one side and the chat on the other. The AI tool writes the requirements, the features with checks a tester can follow, the design, and a task plan. You read each one, answer its questions and approve it before the next is written.</p>
 
-<p><b>Gates are explicit and adjustable.</b> Not every change deserves four documents. A small fix can take a short path with one brief plan and a single review at the end. A risky idea can be explored for feasibility before anyone commits to it. And for work you trust, an auto mode removes the approvals altogether. The point is that you choose where people stand, per change, instead of inheriting one level of autonomy for everything.</p>
+<p>Not every change needs the full treatment, so there are shorter paths:</p>
+<ul>
+<li><b>Explore</b> checks whether an idea is feasible before you commit to it.</li>
+<li><b>Execute</b> takes a fix or a small feature from one short plan straight to a finished change that waits for your review.</li>
+<li><b>Auto mode</b> plans and builds with no approvals at all, for the work you trust.</li>
+</ul>
+<p>When a change is too large, Foundry offers to split it into pieces that are built in order.</p>
 
-<p><b>Checks belong to the project, not to the agent.</b> An agent grading its own work is not a control. The tests, linters and builds that decide pass or fail are configured on the project and run the same way whichever tool wrote the code.</p>
+<h2>Builds you can watch, and interrupt</h2>
 
-<p><b>The agent is replaceable.</b> Foundry works with Claude Code, Codex or OpenCode, on the plan you already pay for, and a project can use one tool for planning and another for coding. Models change every few months. The line should outlive them.</p>
+<p>Approved tasks become issues on a <b>Board</b> that you can view as a list, as a kanban, or as a graph of what blocks what. Start a run and the coding tool works through them one by one, in a worktree that belongs to that change alone.</p>
 
-<p><b>It runs where your code is.</b> You can run the whole thing locally with one command: <code>npx @agentsurface/foundry</code>.</p>
+<p>After each task your project's own checks run, and a failure goes straight back to the tool. A task that keeps failing is retried, and after three attempts it lands under <b>Needs help</b> for you. While a run is going you can follow what the tool is doing, send it a message, or interrupt it.</p>
 
-<h2>What a factory does not fix</h2>
+<h2>Review a finished change, not a stream of edits</h2>
 
-<p>A line amplifies what you feed it. Vague requirements produce confident, well-tested, wrong software, faster than before. The planning documents exist to slow you down at exactly that point.</p>
+<p>When every task is closed, the change arrives with a written summary, its commits and the full diff. A chat on the review screen answers questions about what was built without touching it. Ask for changes and they are built on the same branch. Approve, and it is merged.</p>
 
-<p>Checks are only as good as your tests. If the suite is thin, the agent will pass it and still ship a bug. Investing in checks is now the highest-leverage engineering work on a team that uses agents.</p>
+<h2>Deploy to AWS from the same screen</h2>
 
-<p>Review remains the constraint. A factory makes each review smaller and better prepared, but someone still has to understand what is going into the product. Removing that gate is a decision about risk, not a feature to switch on by default.</p>
+<p>Foundry writes a deployment profile from your code and plans the deployment with you in a chat. You run a dry run, approve it, and deploy. Nothing is created in AWS until you confirm. Once it is live you can check it, redeploy it, troubleshoot it in a chat, or tear it down.</p>
 
-<h2>Where this is going</h2>
+<h2>Alarms that investigate themselves</h2>
 
-<p>The interesting question is no longer whether an agent can write the code. It is whether your team has a line that can absorb what agents produce: units of work that are specified, isolated, checked, reviewed, shipped and watched. Build that line first. The agents will keep getting better on their own.</p>
+<p>After the deploy, Foundry keeps watching. When an alarm on the live deployment goes off, it shows up in your <b>Inbox</b> as an issue with its evidence attached: the alarm's history, the metric, and the logs from around that time.</p>
 
-<p>If you want to try the loop, Foundry is at <a href="https://foundry.agentsurface.io">foundry.agentsurface.io</a>.</p>
+<p>Then it goes a step further. Each new issue is investigated on its own, in a read-only round that leaves a proposed fix above the evidence. If you agree, <b>Make this fix</b> makes it and dry-runs it, and you deploy it. When the alarm clears, the issue resolves itself. Production problems feed straight back into the same loop that built the feature.</p>
+
+<h2>Your agents, your plan</h2>
+
+<p>Foundry does not ship its own model. It drives the tools you already use: Claude Code, Codex, OpenCode and pi. You sign in with the plan you already pay for, or use an API key, and a project can use one tool for planning and another for coding.</p>
+
+<p>An <b>Analytics</b> screen shows where the tokens went, by model, by tool and by kind of work, so you can see what planning costs against building and review.</p>
+
+<h2>Try it on a repository you know</h2>
+
+<p>Foundry is free to run locally:</p>
+<p><code>npx @agentsurface/foundry</code></p>
+<p>Point it at one of your own repositories and press Scan this project. The overview alone is worth the five minutes. Then pick one small change and take it all the way round the loop.</p>
+
+<p>More at <a href="https://foundry.agentsurface.io">foundry.agentsurface.io</a>.</p>
 </main>
 
 <footer><div class="inner">Vishnumurthy Prabhu. Hosted on GitHub Pages.</div></footer>
