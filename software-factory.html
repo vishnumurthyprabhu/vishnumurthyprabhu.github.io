@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The software factory you never had to build | Vishnumurthy Prabhu</title>
+<title>Foundry: the delivery loop for coding agents | Vishnumurthy Prabhu</title>
 <meta name="description" content="Foundry reads a repository and documents it, plans the AWS resources for a deployment, watches the alarms and proposes the fix. A tour of what it does and why we built it.">
 <link rel="stylesheet" href="style.css?v=3">
 </head>
@@ -18,7 +18,7 @@
 
 
 <main class="inner article">
-<h1>The software factory you never had to build</h1>
+<h1>Foundry: the delivery loop for coding agents</h1>
 <p class="meta">Vishnumurthy Prabhu · 7 December 2026 · <a href="/articles.html">All articles</a></p>
 
 <p>Give a coding agent a clear task and you have a working diff in minutes. That part is solved. The trouble starts a week later, when you have a dozen branches nobody has reviewed, a prototype that was never deployed, and a codebase half the team can no longer explain.</p>
@@ -94,7 +94,19 @@
 
 <p>You choose how much of this you approve. <b>Explore</b> only checks whether an idea is feasible. <b>Execute</b> takes a small fix from one short plan to a finished change that waits for review. <b>Auto mode</b> removes the approvals altogether.</p>
 
-<h2>Know where the effort goes</h2>
+<h2>Long-running tasks and token management</h2>
+
+<p>Real changes are not one prompt. A run can work through dozens of tasks over hours, and the thing that usually kills it is not a bug. It is the usage limit on your plan running out halfway through.</p>
+
+<p>Foundry is built for runs that outlast a sitting:</p>
+<ul>
+<li><b>It watches the limits.</b> Foundry keeps an eye on the token and usage limits of the tool doing the work, and knows when one has been exhausted.</li>
+<li><b>It waits instead of failing.</b> When a limit is hit, the run is held where it is. The finished tasks stay finished, on their branch.</li>
+<li><b>It restarts by itself.</b> When the limit is lifted, the tasks start again automatically. You do not have to sit and wait for a reset to press a button.</li>
+<li><b>Every attempt is bounded.</b> Each try at a task is held to the project's time and turn limits, so one stuck task cannot burn the whole budget.</li>
+</ul>
+
+<p>You can start a large change in the evening and find it finished in the morning, even if the plan ran dry at midnight.</p>
 
 <p><b>Analytics</b> shows the tokens every tool reported, across all your projects, by model, by tool and by kind of work: requirements, design, plan, build, review, merge. You can see what planning costs against building, and which model is doing the heavy lifting, by day, month or year.</p>
 
